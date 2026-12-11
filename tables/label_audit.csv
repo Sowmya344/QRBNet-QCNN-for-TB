@@ -1,0 +1,13 @@
+source,folder,label,images,label_name
+DB1_Rahman,TB_Chest_Radiography_Database/Normal,0,3500,Normal
+DB1_Rahman,TB_Chest_Radiography_Database/Tuberculosis,1,700,Tuberculosis
+DB2_Chhetri,TB_split/test/healthy,0,1276,Normal
+DB2_Chhetri,TB_split/test/tb,1,660,Tuberculosis
+DB2_Chhetri,TB_split/train/healthy,0,6228,Normal
+DB2_Chhetri,TB_split/train/tb,1,3309,Tuberculosis
+DB2_Chhetri,TB_split/valid/healthy,0,850,Normal
+DB2_Chhetri,TB_split/valid/tb,1,438,Tuberculosis
+DB3_TBData,tbdata/Normal,0,3500,Normal
+DB3_TBData,tbdata/Tuberculosis,1,1508,Tuberculosis
+DB4_Pakistan,Dataset of Tuberculosis Chest X-rays Images/Normal Chest X-rays,0,514,Normal
+DB4_Pakistan,Dataset of Tuberculosis Chest X-rays Images/TB Chest X-rays,1,2494,Tuberculosis

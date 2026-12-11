@@ -1,0 +1,42 @@
+\begin{table}[t]
+\centering
+\caption{Table — All regimes. n=… : balanced training subsample; full / main: whole training split; full / held-out: a source removed from training (hash-verified). AUC on a fixed test set}
+\label{tab:table_results}
+\begin{tabular}{lcccccc}
+\hline
+Regime & Model & Params & Test AUC (mean $\pm$ SD, 8 seeds) & Sens \% (τ: val sens $\geq$ 90 \%) & Spec \% & ICMR DICOM sens \% \\
+\hline
+n=256 & Model D (teacher, 512$\rightarrow$64$\rightarrow$1) & 32,897 & 0.9321 $\pm$ 0.0108 & — & — & — \\
+n=256 & Logistic regression, 512 features & 513 & 0.9288 $\pm$ 0.0113 & — & — & — \\
+n=256 & C-only (classical branch + head) & 34,945 & 0.9304 $\pm$ 0.0111 & — & — & — \\
+n=256 & CRB (matched classical extra branch) & 44,929 & 0.9299 $\pm$ 0.0116 & — & — & — \\
+n=256 & QRBNet (quantum branch) — primary & 44,953 & 0.9304 $\pm$ 0.0110 & — & — & — \\
+n=256 & QRB, no entanglement & 44,953 & 0.9309 $\pm$ 0.0112 & — & — & — \\
+n=256 & QRB, frozen random circuits & 44,791 & 0.9302 $\pm$ 0.0112 & — & — & — \\
+n=1024 & Model D (teacher, 512$\rightarrow$64$\rightarrow$1) & 32,897 & 0.9657 $\pm$ 0.0015 & — & — & — \\
+n=1024 & Logistic regression, 512 features & 513 & 0.9593 $\pm$ 0.0029 & — & — & — \\
+n=1024 & C-only (classical branch + head) & 34,945 & 0.9642 $\pm$ 0.0019 & — & — & — \\
+n=1024 & CRB (matched classical extra branch) & 44,929 & 0.9643 $\pm$ 0.0022 & — & — & — \\
+n=1024 & QRBNet (quantum branch) — primary & 44,953 & 0.9644 $\pm$ 0.0016 & — & — & — \\
+n=1024 & QRB, no entanglement & 44,953 & 0.9644 $\pm$ 0.0017 & — & — & — \\
+n=1024 & QRB, frozen random circuits & 44,791 & 0.9644 $\pm$ 0.0017 & — & — & — \\
+full / main & Model D (teacher, 512$\rightarrow$64$\rightarrow$1) & 32,897 & 0.9832 $\pm$ 0.0005 & 90.5 $\pm$ 0.4 & 96.3 $\pm$ 0.5 & 18.7 $\pm$ 1.8 \\
+full / main & Logistic regression, 512 features & 513 & 0.9738 $\pm$ 0.0000 & 91.3 $\pm$ 0.0 & 92.8 $\pm$ 0.0 & 24.7 $\pm$ 0.0 \\
+full / main & C-only (classical branch + head) & 34,945 & 0.9822 $\pm$ 0.0008 & 90.7 $\pm$ 0.3 & 95.7 $\pm$ 0.5 & 20.1 $\pm$ 1.2 \\
+full / main & CRB (matched classical extra branch) & 44,929 & 0.9823 $\pm$ 0.0006 & 90.8 $\pm$ 0.5 & 95.8 $\pm$ 0.7 & 19.6 $\pm$ 1.8 \\
+full / main & QRBNet (quantum branch) — primary & 44,953 & 0.9822 $\pm$ 0.0007 & 90.6 $\pm$ 0.6 & 96.0 $\pm$ 0.5 & 19.3 $\pm$ 1.1 \\
+full / main & QRB, no entanglement & 44,953 & 0.9823 $\pm$ 0.0007 & 90.7 $\pm$ 0.4 & 96.0 $\pm$ 0.3 & 19.8 $\pm$ 0.9 \\
+full / main & QRB, frozen random circuits & 44,791 & 0.9822 $\pm$ 0.0007 & 90.6 $\pm$ 0.3 & 96.0 $\pm$ 0.3 & 19.6 $\pm$ 1.0 \\
+full / main & C-only, no distillation & 34,945 & 0.9815 $\pm$ 0.0009 & 91.0 $\pm$ 0.5 & 95.2 $\pm$ 0.6 & 20.0 $\pm$ 0.9 \\
+full / main & QRBNet, no distillation & 44,953 & 0.9814 $\pm$ 0.0008 & 90.4 $\pm$ 0.5 & 95.8 $\pm$ 0.4 & 19.5 $\pm$ 1.3 \\
+full / main & QRBNet, no mimic stage & 44,953 & 0.9821 $\pm$ 0.0006 & 90.7 $\pm$ 0.7 & 95.9 $\pm$ 0.5 & 18.8 $\pm$ 2.0 \\
+full / held-out DB4\_Pakistan & Model D (teacher, 512$\rightarrow$64$\rightarrow$1) & 32,897 & 0.7200 $\pm$ 0.0206 & 92.4 $\pm$ 1.0 & 24.6 $\pm$ 3.6 & 27.2 $\pm$ 3.4 \\
+full / held-out DB4\_Pakistan & Logistic regression, 512 features & 513 & 0.7502 $\pm$ 0.0000 & 94.0 $\pm$ 0.0 & 22.4 $\pm$ 0.0 & 24.7 $\pm$ 0.0 \\
+full / held-out DB4\_Pakistan & C-only (classical branch + head) & 34,945 & 0.7239 $\pm$ 0.0262 & 90.6 $\pm$ 1.1 & 32.3 $\pm$ 4.1 & 23.8 $\pm$ 1.8 \\
+full / held-out DB4\_Pakistan & CRB (matched classical extra branch) & 44,929 & 0.7215 $\pm$ 0.0315 & 90.8 $\pm$ 1.4 & 30.4 $\pm$ 5.9 & 24.3 $\pm$ 1.9 \\
+full / held-out DB4\_Pakistan & QRBNet (quantum branch) — primary & 44,953 & 0.7222 $\pm$ 0.0204 & 90.8 $\pm$ 1.8 & 30.4 $\pm$ 4.4 & 25.5 $\pm$ 4.4 \\
+full / held-out DB4\_Pakistan & QRB, no entanglement & 44,953 & 0.7223 $\pm$ 0.0219 & 90.9 $\pm$ 1.8 & 29.9 $\pm$ 5.0 & 26.0 $\pm$ 4.4 \\
+full / held-out DB4\_Pakistan & QRB, frozen random circuits & 44,791 & 0.7211 $\pm$ 0.0193 & 90.9 $\pm$ 1.6 & 30.3 $\pm$ 4.5 & 26.3 $\pm$ 3.7 \\
+\hline
+\end{tabular}
+\end{table}

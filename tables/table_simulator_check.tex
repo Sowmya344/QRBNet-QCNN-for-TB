@@ -1,0 +1,13 @@
+\begin{table}[t]
+\centering
+\caption{Table — Own batched state-vector simulator vs PennyLane `default.qubit` (random angles and inputs)}
+\label{tab:table_simulator_check}
+\begin{tabular}{lcccc}
+\hline
+Circuit & Qubits & Layers & Circuit angles & max |$\Delta$⟨Z⟩| vs PennyLane \\
+\hline
+entangling (CNOT ring) & 6 & 3 & 54 & 1.8e-07 \\
+separable control & 6 & 3 & 54 & 4.6e-07 \\
+\hline
+\end{tabular}
+\end{table}
